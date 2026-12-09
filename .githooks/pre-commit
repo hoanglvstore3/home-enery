@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -e
+
+STAGED_JAVA=$(git diff --cached --name-only --diff-filter=ACM | grep -E '^user-service/.*\.java$' || true)
+
+if [ -n "$STAGED_JAVA" ]; then
+  echo "Checking Java code format (Spotless) in user-service..."
+  if ! ./user-service/mvnw -f user-service/pom.xml spotless:check -q; then
+    echo ""
+    echo "Format check failed! Run the following command to fix formatting, then stage & commit again:"
+    echo "  ./user-service/mvnw -f user-service/pom.xml spotless:apply"
+    exit 1
+  fi
+fi
