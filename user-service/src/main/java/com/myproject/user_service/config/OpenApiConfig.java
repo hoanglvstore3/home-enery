@@ -11,9 +11,10 @@ public class OpenApiConfig {
     @Bean
     public OpenAPI userServiceOpenAPI() {
         return new OpenAPI()
-                .info(new Info()
-                        .title("User Service API")
-                        .description("API documentation for User Service")
-                        .version("v1.0.0"));
+                .info(
+                        new Info()
+                                .title("User Service API")
+                                .description("API documentation for User Service")
+                                .version("v1.0.0"));
     }
 }

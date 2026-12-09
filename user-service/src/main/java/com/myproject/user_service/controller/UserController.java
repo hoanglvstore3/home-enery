@@ -1,7 +1,8 @@
 package com.myproject.user_service.controller;
 
+import com.myproject.user_service.dto.UserDto;
+import com.myproject.user_service.service.UserService;
 import java.util.List;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -13,12 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.myproject.user_service.dto.UserDto;
-import com.myproject.user_service.service.UserService;
-
-
-
-@RestController 
+@RestController
 @RequestMapping("/api/v1/user")
 public class UserController {
     private final UserService userService;
@@ -53,5 +49,4 @@ public class UserController {
         userService.deleteUser(id);
         return ResponseEntity.noContent().build();
     }
-    
 }

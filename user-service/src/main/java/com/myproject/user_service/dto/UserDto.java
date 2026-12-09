@@ -5,8 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Data 
-@Builder 
+@Data
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserDto {
@@ -16,5 +16,5 @@ public class UserDto {
     private String email;
     private String address;
     private Boolean alearting;
-    private Double energyAlertingThreshold;    
+    private Double energyAlertingThreshold;
 }
